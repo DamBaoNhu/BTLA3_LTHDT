@@ -1,19 +1,23 @@
-# Nhóm 6 - Chủ đề 14: Quản lý dự án và công việc
+# Nhom 6 - Chu de 14: Quan ly du an va cong viec
+Bai tap lon hoc phan Lap trinh huong doi tuong (INF211).
 
-Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
+## Phan cong file
+- Dam Bao Nhu (Nhom truong): `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`, `main.cpp`
+- Trinh Khanh Huyen: `CongViecDon.h/.cpp`, `CongViecLapTrinh.h/.cpp`, `CongViecKiemThu.h/.cpp`, `CongViecFactory.h/.cpp`
+- Nguyen Bao Ngoc: `NhomCongViec.h/.cpp`, `NhanSu.h/.cpp`, `LapTrinhVien.h/.cpp`, `LapTrinhVienTruong.h/.cpp`, `BaoCao.h/.cpp`
 
-## Phân công file
-- Đàm Bảo Như (Nhóm trưởng): `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`, `main.cpp`
-- Trịnh Khánh Huyền: `CongViecDon.h/.cpp`, `CongViecLapTrinh.h/.cpp`, `CongViecKiemThu.h/.cpp`, `CongViecFactory.h/.cpp`
-- Nguyễn Bảo Ngọc: `NhomCongViec.h/.cpp`, `NhanSu.h/.cpp`, `LapTrinhVien.h/.cpp`, `LapTrinhVienTruong.h/.cpp`, `BaoCao.h/.cpp`
+## Cach bien dich va chay
 
-## Cách biên dịch và chạy
+### Tren Dev-C++
+1. Mo Dev-C++ -> File -> New -> Project -> Console Application -> C++.
+2. Them tat ca cac file `.cpp`** trong thu muc du an vao project (khong can them file `.h` vao danh sach bien dich).
+3. Bat chuan C++17 (hoac C++11 neu dung Dev-C++ ban cu): Tools -> Compiler Options -> Settings -> Code Generation -> Language standard (-std)** -> chon **ISO C++17**.
+4. Chon Execute -> Compile & Run**.
 
-### Trên Dev-C++
-1. Mở Dev-C++ → File → New → Project → Console Application → C++**.
-2. Thêm tất cả các file `.cpp` trong thư mục dự án vào project (không cần thêm file `.h` vào danh sách biên dịch).
-3. Bật chuẩn C++17 (hoặc C++11 nếu dùng Dev-C++ bản cũ): Tools → Compiler Options → Settings → Code Generation → Language standard (-std) → chọn ISO C++17.
-4. Chọn Execute → Compile & Run.
+## Luu y thiet ke
+1. Dung `shared_ptr<CongViec>` thong nhat trong `DuAn` va `NhomCongViec` (va `shared_ptr<NhanSu>` quan ly o `main.cpp`).
+2. `NhomCongViec` ke thua `CongViec` va co the chua cac `CongViec` hoac `NhomCongViec` khac (mau Composite).
+3. `CongViec::cha` va `CongViecDon::nguoiPhuTrach` la con tro tho khong so huu de tranh tham chieu vong `shared_ptr`; `NhomCongViec::themCongViec()` chan chu trinh, gan hai nhom cha va trung ma; `tienDo()` tra `0.0` khi tong so ngay bang `0`.
 
 ### LUU Y THIET KE:
 1. Dung shared_ptr<CongViec> thong nhat trong DuAn va NhomCongViec.
