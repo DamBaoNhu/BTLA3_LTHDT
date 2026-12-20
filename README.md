@@ -15,7 +15,7 @@ Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 3. Bật chuẩn C++17 (hoặc C++11 nếu dùng Dev-C++ bản cũ): Tools → Compiler Options → Settings → Code Generation → Language standard (-std) → chọn ISO C++17.
 4. Chọn Execute → Compile & Run.
 
-LUU Y THIET KE:
+### LUU Y THIET KE:
 1. Dung shared_ptr<CongViec> thong nhat trong DuAn va NhomCongViec.
 2. NhomCongViec ke thua CongViec va co the chua cac CongViec hoac NhomCongViec khac.
 3. CongViecKiemThu ke thua CongViecLapTrinh de theo dung chuoi ke thua da neu trong yeu cau.
@@ -25,7 +25,7 @@ LUU Y THIET KE:
 7. Tien do nhom/du an la trung binh co trong so theo so ngay.
 8. Menu dung getline + stringstream de kiem tra nhap lieu, tranh cin fail khi nhap chu.
 
-TRUOC KHI PUSH/MERGE:
+### TRUOC KHI PUSH/MERGE:
 - Tao project Dev-C++ va them tat ca file .cpp.
 - Compile, chay thu va test cac truong hop trong checklist kem theo.
 - Chi merge cac branch sau khi cac thanh vien thong nhat bo code tich hop.
