@@ -1,15 +1,12 @@
+// NGUOI PHU TRACH: NGUYEN BAO NGOC
+// FILE: LapTrinhVien.h
 #ifndef LAPTRINHVIEN_H
 #define LAPTRINHVIEN_H
-
 #include "NhanSu.h"
-
 class LapTrinhVien : public NhanSu {
 public:
-    LapTrinhVien(string ten);
-
-    double donGiaNgay() const override;
-    string chucVu() const override;
+    explicit LapTrinhVien(const string& ten);
+    double donGiaNgay() const;
+    string chucVu() const;
 };
-
 #endif
-
