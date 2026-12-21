@@ -1,35 +1,36 @@
-# Nhom 6 - Chu de 14: Quan ly du an va cong viec
-Bai tap lon hoc phan Lap trinh huong doi tuong (INF211).
+# Nhóm 6 - Chủ đề 14: Quản lý dự án và công việc
+Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 
-## Phan cong file
-- Dam Bao Nhu (Nhom truong): `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`, `main.cpp`
-- Trinh Khanh Huyen: `CongViecDon.h/.cpp`, `CongViecLapTrinh.h/.cpp`, `CongViecKiemThu.h/.cpp`, `CongViecFactory.h/.cpp`
-- Nguyen Bao Ngoc: `NhomCongViec.h/.cpp`, `NhanSu.h/.cpp`, `LapTrinhVien.h/.cpp`, `LapTrinhVienTruong.h/.cpp`, `BaoCao.h/.cpp`
+## Phân công file
+- **Đàm Bảo Như (Nhóm trưởng):** `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`.
+- **Trịnh Khánh Huyền:** `CongViecDon.h/.cpp`, `CongViecLapTrinh.h/.cpp`, `CongViecKiemThu.h/.cpp`, `CongViecFactory.h/.cpp`.
+- **Nguyễn Bảo Ngọc:** `NhomCongViec.h/.cpp`, `NhanSu.h/.cpp`, `LapTrinhVien.h/.cpp`, `LapTrinhVienTruong.h/.cpp`, `BaoCao.h/.cpp`.
 
-## Cach bien dich va chay
+## Cách biên dịch và chạy
 
-### Tren Dev-C++
-1. Mo Dev-C++ -> File -> New -> Project -> Console Application -> C++.
-2. Them tat ca cac file `.cpp`** trong thu muc du an vao project (khong can them file `.h` vao danh sach bien dich).
-3. Bat chuan C++17 (hoac C++11 neu dung Dev-C++ ban cu): Tools -> Compiler Options -> Settings -> Code Generation -> Language standard (-std)** -> chon **ISO C++17**.
-4. Chon Execute -> Compile & Run**.
+### Trên Dev-C++
+1. Mở Dev-C++ → File → New → Project → Console Application → C++.
+2. Thêm tất cả các file `.cpp` trong thư mục dự án vào project (không cần thêm file `.h` vào danh sách biên dịch).
+3. Bật chuẩn C++17 (hoặc C++11 nếu sử dụng phiên bản Dev-C++ cũ): Tools → Compiler Options → Settings → Code Generation → Language standard (-std) → chọn **ISO C++17**.
+4. Chọn Execute → Compile & Run để biên dịch và chạy chương trình.
 
-## Luu y thiet ke
-1. Dung `shared_ptr<CongViec>` thong nhat trong `DuAn` va `NhomCongViec` (va `shared_ptr<NhanSu>` quan ly o `main.cpp`).
-2. `NhomCongViec` ke thua `CongViec` va co the chua cac `CongViec` hoac `NhomCongViec` khac (mau Composite).
-3. `CongViec::cha` va `CongViecDon::nguoiPhuTrach` la con tro tho khong so huu de tranh tham chieu vong `shared_ptr`; `NhomCongViec::themCongViec()` chan chu trinh, gan hai nhom cha va trung ma; `tienDo()` tra `0.0` khi tong so ngay bang `0`.
+## Lưu ý thiết kế
+1. Sử dụng `shared_ptr<CongViec>` thống nhất trong `DuAn` và `NhomCongViec` (và `shared_ptr<NhanSu>` để quản lý nhân sự trong `main.cpp`).
+2. `NhomCongViec` kế thừa `CongViec` và có thể chứa các `CongViec` hoặc `NhomCongViec` khác (áp dụng mẫu thiết kế Composite).
+3. `CongViec::cha` và `CongViecDon::nguoiPhuTrach` là con trỏ thô không sở hữu (raw pointer) để tránh tham chiếu vòng `shared_ptr`; `NhomCongViec::themCongViec()` có nhiệm vụ chặn chu trình, gán hai nhóm cha và kiểm tra trùng mã; `tienDo()` trả về `0.0` khi tổng số ngày bằng `0`.
 
-### LUU Y THIET KE:
-1. Dung shared_ptr<CongViec> thong nhat trong DuAn va NhomCongViec.
-2. NhomCongViec ke thua CongViec va co the chua cac CongViec hoac NhomCongViec khac.
-3. CongViecKiemThu ke thua CongViecLapTrinh de theo dung chuoi ke thua da neu trong yeu cau.
-4. CongViecDon luu NhanSu* khong so huu; danh sach nhan su trong main song trong suot vong doi chuong trinh.
-5. Chi phi cong viec = so ngay * don gia ngay cua nhan su. Chua phan cong thi chi phi = 0.
-6. So ngay cua nhom/du an duoc tinh bang tong so ngay cac cong viec con (gia dinh cac cong viec thuc hien noi tiep nhau).
-7. Tien do nhom/du an la trung binh co trong so theo so ngay.
-8. Menu dung getline + stringstream de kiem tra nhap lieu, tranh cin fail khi nhap chu.
+### Các quy định thiết kế cần tuân thủ
 
-### TRUOC KHI PUSH/MERGE:
-- Tao project Dev-C++ va them tat ca file .cpp.
-- Compile, chay thu va test cac truong hop trong checklist kem theo.
-- Chi merge cac branch sau khi cac thanh vien thong nhat bo code tich hop.
+1. Sử dụng `shared_ptr<CongViec>` thống nhất trong `DuAn` và `NhomCongViec`.
+2. `NhomCongViec` kế thừa `CongViec` và có thể chứa các `CongViec` hoặc `NhomCongViec` khác.
+3. `CongViecKiemThu` kế thừa `CongViecLapTrinh` để tuân thủ đúng chuỗi kế thừa đã nêu trong yêu cầu.
+4. `CongViecDon` lưu `NhanSu*` không sở hữu; danh sách nhân sự trong `main.cpp` tồn tại trong suốt vòng đời chương trình.
+5. Chi phí công việc = Số ngày × Đơn giá ngày của nhân sự. Nếu chưa được phân công thì chi phí bằng `0`.
+6. Số ngày của nhóm/dự án được tính bằng tổng số ngày của các công việc con (giả định các công việc được thực hiện nối tiếp nhau).
+7. Tiến độ nhóm/dự án là trung bình có trọng số theo số ngày thực hiện.
+8. Menu sử dụng `getline` kết hợp với `stringstream` để kiểm tra dữ liệu nhập, tránh lỗi `cin.fail()` khi người dùng nhập chữ thay vì số.
+
+## Trước khi PUSH/MERGE
+- Tạo project Dev-C++ và thêm tất cả các file `.cpp`.
+- Biên dịch, chạy thử và kiểm tra các trường hợp trong checklist đi kèm.
+- Chỉ merge các branch sau khi tất cả thành viên đã thống nhất về bộ code tích hợp.
