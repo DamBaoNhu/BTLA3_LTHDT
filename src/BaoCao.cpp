@@ -1,26 +1,18 @@
+// NGUOI PHU TRACH: NGUYEN BAO NGOC
+// FILE: BaoCao.cpp
 #include "BaoCao.h"
+#include "DuAn.h"
+#include <iostream>
 #include <iomanip>
-
-void BaoCao::inBaoCao(const NhomCongViec& duAn) {
-    cout << "\n";
-    cout << "====================================\n";
-    cout << "          BAO CAO DU AN\n";
-    cout << "====================================\n";
-
-    cout << "Ten du an: " << duAn.getTen() << endl;
-
-    cout << "Tong so ngay: "
-         << duAn.soNgay() << " ngay\n";
-
-    cout << "Tong chi phi: "
-         << fixed << setprecision(0)
-         << duAn.chiPhi() << " VND\n";
-
-    cout << "Tien do hoan thanh: "
-         << fixed << setprecision(2)
-         << duAn.tienDo() << "%\n";
-
-    cout << "====================================\n";
+using namespace std;
+void BaoCao::inBaoCao(const DuAn& duAn) {
+    cout << "\n========== BAO CAO DU AN ==========\n";
+    cout << "Ma du an: " << duAn.getMaDA() << "\n";
+    cout << "Ten du an: " << duAn.getTenDA() << "\n";
+    cout << "Tong so ngay (cong don): " << duAn.soNgay() << " ngay\n";
+    cout << fixed << setprecision(2)
+         << "Tien do hoan thanh: " << duAn.tienDo() << "%\n";
+    cout << fixed << setprecision(0)
+         << "Tong chi phi: " << duAn.chiPhi() << " VND\n";
+    cout << "===================================\n";
 }
-
-
