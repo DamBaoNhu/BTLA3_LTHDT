@@ -1,23 +1,21 @@
+// NGUOI PHU TRACH: TRINH KHANH HUYEN
+// FILE: CongViecLapTrinh.h
 #ifndef CONGVIECLAPTRINH_H
 #define CONGVIECLAPTRINH_H
-
 #include "CongViecDon.h"
 
 class CongViecLapTrinh : public CongViecDon {
-private:
+protected:
     string ngonNgu;
-    int soDongCode; // Uoc tinh LOC
-
+    int soDongCode;
 public:
-    CongViecLapTrinh(string ma, string ten, int soNgay, double donGia,
-                     double tienDo, string ngonNgu, int soDongCode);
+    CongViecLapTrinh(const string& ma, const string& ten, int soNgay,
+                     double tienDo, const string& ngonNgu, int soDongCode);
 
     string getNgonNgu() const;
     int getSoDongCode() const;
-
-    virtual double chiPhi() const override;
-    virtual void hienThi(int muc) const override;
+    void hienThi(int muc = 0) const;
 };
-
 #endif
+
 
