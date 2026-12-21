@@ -20,15 +20,12 @@ Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 3. `CongViec::cha` và `CongViecDon::nguoiPhuTrach` là con trỏ thô không sở hữu (raw pointer) để tránh tham chiếu vòng `shared_ptr`; `NhomCongViec::themCongViec()` có nhiệm vụ chặn chu trình, gán hai nhóm cha và kiểm tra trùng mã; `tienDo()` trả về `0.0` khi tổng số ngày bằng `0`.
 
 ### Các quy định thiết kế cần tuân thủ
-
-1. Sử dụng `shared_ptr<CongViec>` thống nhất trong `DuAn` và `NhomCongViec`.
-2. `NhomCongViec` kế thừa `CongViec` và có thể chứa các `CongViec` hoặc `NhomCongViec` khác.
-3. `CongViecKiemThu` kế thừa `CongViecLapTrinh` để tuân thủ đúng chuỗi kế thừa đã nêu trong yêu cầu.
-4. `CongViecDon` lưu `NhanSu*` không sở hữu; danh sách nhân sự trong `main.cpp` tồn tại trong suốt vòng đời chương trình.
-5. Chi phí công việc = Số ngày × Đơn giá ngày của nhân sự. Nếu chưa được phân công thì chi phí bằng `0`.
-6. Số ngày của nhóm/dự án được tính bằng tổng số ngày của các công việc con (giả định các công việc được thực hiện nối tiếp nhau).
-7. Tiến độ nhóm/dự án là trung bình có trọng số theo số ngày thực hiện.
-8. Menu sử dụng `getline` kết hợp với `stringstream` để kiểm tra dữ liệu nhập, tránh lỗi `cin.fail()` khi người dùng nhập chữ thay vì số.
+1. `CongViecKiemThu` kế thừa `CongViecLapTrinh` để tuân thủ đúng chuỗi kế thừa đã nêu trong yêu cầu.
+2. `CongViecDon` lưu `NhanSu*` không sở hữu; danh sách nhân sự trong `main.cpp` tồn tại trong suốt vòng đời chương trình.
+3. Chi phí công việc = Số ngày × Đơn giá ngày của nhân sự. Nếu chưa được phân công thì chi phí bằng `0`.
+4. Số ngày của nhóm/dự án được tính bằng tổng số ngày của các công việc con (giả định các công việc được thực hiện nối tiếp nhau).
+5. Tiến độ nhóm/dự án là trung bình có trọng số theo số ngày thực hiện.
+6. Menu sử dụng `getline` kết hợp với `stringstream` để kiểm tra dữ liệu nhập, tránh lỗi `cin.fail()` khi người dùng nhập chữ thay vì số.
 
 ## Trước khi PUSH/MERGE
 - Tạo project Dev-C++ và thêm tất cả các file `.cpp`.
