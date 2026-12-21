@@ -1,23 +1,9 @@
-
+// NGUOI PHU TRACH: NGUYEN BAO NGOC
+// FILE: NhanSu.cpp
 #include "NhanSu.h"
-
-NhanSu::NhanSu(string ten) {
-    hoTen = ten;
-}
-
-string NhanSu::getHoTen() const {
-    return hoTen;
-}
-
+NhanSu::NhanSu(const string& ten) : hoTen(ten) {}
+NhanSu::~NhanSu() {}
+string NhanSu::getHoTen() const { return hoTen; }
 void NhanSu::hienThi() const {
-    cout << "Ho ten: " << hoTen
-
-         << " | Chuc vu: " << chucVu()
-         << " | Don gia: " << donGiaNgay()
-         << " VND/ngay\n";
+    cout << hoTen << " | " << chucVu() << " | " << donGiaNgay() << " VND/ngay\n";
 }
-
-NhanSu::~NhanSu() {
-}
-
-
