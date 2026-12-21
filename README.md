@@ -2,7 +2,7 @@
 Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 
 ## Phân công file
-- **Đàm Bảo Như (Nhóm trưởng):** `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`.
+- **Đàm Bảo Như (Nhóm trưởng):** `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`, `main.cpp` .
 - **Trịnh Khánh Huyền:** `CongViecDon.h/.cpp`, `CongViecLapTrinh.h/.cpp`, `CongViecKiemThu.h/.cpp`, `CongViecFactory.h/.cpp`.
 - **Nguyễn Bảo Ngọc:** `NhomCongViec.h/.cpp`, `NhanSu.h/.cpp`, `LapTrinhVien.h/.cpp`, `LapTrinhVienTruong.h/.cpp`, `BaoCao.h/.cpp`.
 
