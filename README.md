@@ -2,7 +2,7 @@
 Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 
 ## Phân công file
-- **Đàm Bảo Như (Nhóm trưởng):** `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`, `main.cpp` .
+- **Đàm Bảo Như (Nhóm trưởng):** `CongViec.h`, `CongViec.cpp`, `DuAn.h`, `DuAn.cpp`, `main.cpp`..
 - **Trịnh Khánh Huyền:** `CongViecDon.h/.cpp`, `CongViecLapTrinh.h/.cpp`, `CongViecKiemThu.h/.cpp`, `CongViecFactory.h/.cpp`.
 - **Nguyễn Bảo Ngọc:** `NhomCongViec.h/.cpp`, `NhanSu.h/.cpp`, `LapTrinhVien.h/.cpp`, `LapTrinhVienTruong.h/.cpp`, `BaoCao.h/.cpp`.
 
@@ -11,7 +11,7 @@ Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 ### Trên Dev-C++
 1. Mở Dev-C++ → File → New → Project → Console Application → C++.
 2. Thêm tất cả các file `.cpp` trong thư mục dự án vào project (không cần thêm file `.h` vào danh sách biên dịch).
-3. Bật chuẩn C++17 (hoặc C++11 nếu sử dụng phiên bản Dev-C++ cũ): Tools → Compiler Options → Settings → Code Generation → Language standard (-std) → chọn **ISO C++17**.
+3. Bật chuẩn C++11: Tools → Compiler Options → Settings → Code Generation → Language standard (-std) → chọn **ISO C++11**.
 4. Chọn Execute → Compile & Run để biên dịch và chạy chương trình.
 
 ## Lưu ý thiết kế
@@ -20,6 +20,7 @@ Bài tập lớn học phần Lập trình hướng đối tượng (INF211).
 3. `CongViec::cha` và `CongViecDon::nguoiPhuTrach` là con trỏ thô không sở hữu (raw pointer) để tránh tham chiếu vòng `shared_ptr`; `NhomCongViec::themCongViec()` có nhiệm vụ chặn chu trình, gán hai nhóm cha và kiểm tra trùng mã; `tienDo()` trả về `0.0` khi tổng số ngày bằng `0`.
 
 ### Các quy định thiết kế cần tuân thủ
+
 1. `CongViecKiemThu` kế thừa `CongViecLapTrinh` để tuân thủ đúng chuỗi kế thừa đã nêu trong yêu cầu.
 2. `CongViecDon` lưu `NhanSu*` không sở hữu; danh sách nhân sự trong `main.cpp` tồn tại trong suốt vòng đời chương trình.
 3. Chi phí công việc = Số ngày × Đơn giá ngày của nhân sự. Nếu chưa được phân công thì chi phí bằng `0`.
