@@ -1,90 +1,75 @@
 #include "DuAn.h"
+#include "NhomCongViec.h"
 
-//Ham khoi tao
-DuAn::DuAn(string ma, string ten){
-    maDA = ma;
-    tenDA = ten;
-}
-
-//Ham lay ma du an
-string DuAn::getMaDA() const{
-    return maDA;
-}
-
-//Ham lay ten du an
-string DuAn::getTenDA() const{
-    return tenDA;
-}
-
-// Ham them cong viec vao du an
-bool DuAn::themCongViec(const shared_ptr<CongViec>& cv){
-    if (cv == nullptr){
-        return false;
-    }
-
-    //Kiem tra cong viec da ton tai hay chua
-    for (int i = 0; i < danhSachCongViec.size(); i++){
-        if (danhSachCongViec[i]->getMaCV() == cv->getMaCV()){
-            return false;
+namespace {
+    CongViec* timTrongCay(CongViec* cv, const string& ma) {
+        if (!cv) return NULL;
+        if (cv->getMaCV() == ma) return cv;
+        NhomCongViec* nhom = dynamic_cast<NhomCongViec*>(cv);
+        if (nhom) {
+            const vector<shared_ptr<CongViec> >& ds = nhom->getDanhSach();
+            for (size_t i = 0; i < ds.size(); ++i) {
+                CongViec* ketQua = timTrongCay(ds[i].get(), ma);
+                if (ketQua) return ketQua;
+            }
         }
+        return NULL;
     }
+}
 
+DuAn::DuAn(const string& ma, const string& ten) : maDA(ma), tenDA(ten) {}
+string DuAn::getMaDA() const { return maDA; }
+string DuAn::getTenDA() const { return tenDA; }
+
+bool DuAn::tonTaiMaTrongCay(const CongViec* cv, const string& ma) const {
+    if (!cv) return false;
+    if (cv->getMaCV() == ma) return true;
+    const NhomCongViec* nhom = dynamic_cast<const NhomCongViec*>(cv);
+    if (nhom) {
+        const vector<shared_ptr<CongViec> >& ds = nhom->getDanhSach();
+        for (size_t i = 0; i < ds.size(); ++i)
+            if (tonTaiMaTrongCay(ds[i].get(), ma)) return true;
+    }
+    return false;
+}
+
+bool DuAn::themCongViec(const shared_ptr<CongViec>& cv) {
+    if (!cv || cv->getCha() != NULL) return false;
+    for (size_t i = 0; i < danhSachCongViec.size(); ++i)
+        if (tonTaiMaTrongCay(danhSachCongViec[i].get(), cv->getMaCV())) return false;
     danhSachCongViec.push_back(cv);
     return true;
 }
 
-//Ham lay danh sach cong viec
-const vector<shared_ptr<CongViec>>& DuAn::getDanhSachCongViec() const{
-    return danhSachCongViec;
+const vector<shared_ptr<CongViec> >& DuAn::getDanhSachCongViec() const { return danhSachCongViec; }
+CongViec* DuAn::timCongViec(const string& ma) const {
+    for (size_t i = 0; i < danhSachCongViec.size(); ++i) {
+        CongViec* ketQua = timTrongCay(danhSachCongViec[i].get(), ma);
+        if (ketQua) return ketQua;
+    }
+    return NULL;
 }
 
-//Ham tinh tien do du an
-double DuAn::tienDo() const{
-    double tongNgay = 0;
-    double tongTienDo = 0;
-
-    for (int i = 0; i < danhSachCongViec.size(); i++){
-        int ngay = danhSachCongViec[i]->soNgay();
-
-        tongNgay += ngay;
-        tongTienDo += danhSachCongViec[i]->tienDo() * ngay;
-    }
-
-    if (tongNgay == 0){
-        return 0;
-    }
-
-    return tongTienDo / tongNgay;
-}
-
-//Ham tinh tong chi phi du an
-double DuAn::chiPhi() const{
-    double tongChiPhi = 0;
-
-    for (int i = 0; i < danhSachCongViec.size(); i++){
-        tongChiPhi += danhSachCongViec[i]->chiPhi();
-    }
-
-    return tongChiPhi;
-}
-
-//Ham tinh tong so ngay cua du an
-int DuAn::soNgay() const{
-    int tongNgay = 0;
-
-    for (int i = 0; i < danhSachCongViec.size(); i++){
+double DuAn::tienDo() const {
+    double tongNgay = 0.0, tongTienDo = 0.0;
+    for (size_t i = 0; i < danhSachCongViec.size(); ++i) {
         tongNgay += danhSachCongViec[i]->soNgay();
+        tongTienDo += danhSachCongViec[i]->tienDo() * danhSachCongViec[i]->soNgay();
     }
-
-    return tongNgay;
+    return tongNgay == 0.0 ? 0.0 : tongTienDo / tongNgay;
 }
-
-//Ham hien thi cay cong viec
-void DuAn::inCayCongViec() const{
-    cout << "\n===== CAY CONG VIEC CUA DU AN =====\n";
-
-    for (int i = 0; i < danhSachCongViec.size(); i++){
-        danhSachCongViec[i]->hienThi(0);
-    }
+double DuAn::chiPhi() const {
+    double tong = 0.0;
+    for (size_t i = 0; i < danhSachCongViec.size(); ++i) tong += danhSachCongViec[i]->chiPhi();
+    return tong;
 }
-
+int DuAn::soNgay() const {
+    int tong = 0;
+    for (size_t i = 0; i < danhSachCongViec.size(); ++i) tong += danhSachCongViec[i]->soNgay();
+    return tong;
+}
+void DuAn::inCayCongViec() const {
+    cout << "\n===== CAY CONG VIEC: " << tenDA << " =====\n";
+    if (danhSachCongViec.empty()) cout << "Du an chua co cong viec.\n";
+    for (size_t i = 0; i < danhSachCongViec.size(); ++i) danhSachCongViec[i]->hienThi(0);
+}
