@@ -1,4 +1,4 @@
-# Nhật ký sử dụng AI 
+# Nhật ký sử dụng AI
 Tài liệu ghi nhận các lượt sử dụng công cụ AI hỗ trợ trong quá trình thực hiện Bài tập lớn học phần Lập trình hướng đối tượng (INF211) – Nhóm 6, Chủ đề 14: Quản lý dự án và công việc.
 
 ## 1. Đọc đề cương và căn chỉnh bố cục báo cáo
@@ -9,6 +9,7 @@ Tài liệu ghi nhận các lượt sử dụng công cụ AI hỗ trợ trong q
 * Lý do: Giữ nguyên phân công thống nhất từ đầu của nhóm và đảm bảo báo cáo gọn đúng số trang mục tiêu.
 
 ## 2. Tìm hiểu ký hiệu UML và phác thảo sơ đồ lớp
+
 * Công cụ: Gemini
 * Câu hỏi: Nhờ giải thích ý nghĩa ký hiệu sơ đồ lớp UML (`+`, `#`, `-`, lớp trừu tượng, các loại mũi tên quan hệ) và dựng bản phác thảo sơ đồ lớp Chủ đề 14.
 * Phần đã dùng: Cách đọc và phân biệt 4 loại quan hệ UML (kế thừa, thành phần, kết hợp, phụ thuộc) để tự kiểm tra sơ đồ của nhóm.
