@@ -3,8 +3,8 @@ Tài liệu ghi nhận các lượt sử dụng công cụ AI hỗ trợ trong q
 
 ## 1. Đọc đề cương và căn chỉnh bố cục báo cáo
 * Công cụ: Gemini
-* Câu hỏi: Hỏi quy định độ dài 15–25 trang (có tính bìa, mục lục, phụ lục và mã nguồn không) và nhờ rút gọn báo cáo theo bảng số trang mục tiêu.
-* Phần đã dùng: Dàn ý 6 chương, cách phân biệt phần tính trang (Chương 1–6) và hướng dẫn định dạng Word (cỡ chữ bảng, khung mã nguồn tối đa 30 dòng).
+* Câu hỏi: Hỏi quy định độ dài 15–25 trang và nhờ rút gọn báo cáo theo bảng số trang mục tiêu.
+* Phần đã dùng: Dàn ý 6 chương, cách phân biệt phần tính trang (Chương 1–6) và hướng dẫn định dạng Word.
 * Phần đã sửa hoặc bác bỏ: Bác bỏ gợi ý điều chỉnh phân công đã chốt; lược bỏ các ghi chú nháp và bảng gom việc nội bộ.
 * Lý do: Giữ nguyên phân công thống nhất từ đầu của nhóm và đảm bảo báo cáo gọn đúng số trang mục tiêu.
 
