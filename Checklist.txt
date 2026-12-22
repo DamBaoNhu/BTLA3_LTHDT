@@ -1,0 +1,38 @@
+CHECKLIST KIEM THU - NHOM 6 - CHU DE 14
+Ma KT trung voi Bang 4.1 trong bao cao.
+Da chay ngay 22/12/2026 bang g++ tren Linux (chua chay tren Dev-C++).
+
+BIEN DICH
+[x] g++ -std=c++11 -Wall *.cpp : khong loi, khong canh bao
+[x] g++ -std=c++17 -Wall *.cpp : khong loi, khong canh bao
+[ ] Bien dich va chay tren Dev-C++
+
+CA KIEM THU (KT22-KT24 chay bang doan driver goi truc tiep ham lop)
+[x] KT01 | Xem/phan cong khi chua co nhan su (menu 2, 4) => Bao chua co nhan su, quay lai menu
+[x] KT02 | Them An (truong), Ha, Bao va xem danh sach => Du 3 nguoi, don gia 800000/500000/500000
+[x] KT03 | Tao nhom N01, N02, N02_1, N03, N04 => Du 5 nhom, long 3 tang
+[x] KT04 | Tao CV01 lap trinh trong N02 => Hien - Lap trinh: C++, LOC 1200
+[x] KT05 | Tao CV03 kiem thu trong N02_1 => Hien Unit Test, Test case 25
+[x] KT06 | Tao lai ma CV01 => Bao ma da ton tai
+[x] KT07 | Nhom cha N99 => Bao khong tim thay ma nhom cha
+[x] KT08 | Nhom cha la CV01 => Bao khong phai nhom cong viec
+[x] KT09 | De trong ma/ten => Yeu cau nhap lai
+[x] KT10 | So ngay 0, -3, 1000001, abc, rong => Bao loi, nhap lai
+[x] KT11 | In cay khi CV01 chua gan nhan su => 0 VND, Chua phan cong
+[x] KT12 | Tao CV02, CV04, CV05; phan cong 5 cong viec => Chi phi 4000000, 1500000, 1000000, 2000000, 3000000
+[x] KT13 | Phan cong cho nhom N02 => Bao chi phan cong cho cong viec don
+[x] KT14 | 1000000 ngay x 800000 => 800000000000 VND
+[x] KT15 | Bao cao voi du lieu mau => 20 ngay, 59.50%, 11500000 VND
+[x] KT16 | Doi CV02 80% -> 100% => N02_1 80.00%, N02 90.00%, N01 62.50%
+[x] KT17 | Tien do -5, -1, 101, 120, abc, rong => Bao loi, nhap lai
+[x] KT18 | Tien do 0, 50, 100 => Duoc chap nhan
+[x] KT19 | Nhom rong N04 => 0 ngay, 0.00%, 0 VND
+[x] KT20 | Menu: abc, 12abc, -1, 9, rong => Bao loi, hoi lai
+[x] KT21 | Chon 0 => Thoat chuong trinh
+[x] KT22 | (driver) N02->themCongViec(N02) => Tra false
+[x] KT23 | (driver) N02_1->themCongViec(N01) => Tra false
+[x] KT24 | (driver) N03->themCongViec(N02_1) => Tra false
+
+HAN CHE DA XAC NHAN (chua dat)
+[ ] Ten/ma chi gom dau cach phai bi tu choi (hien dang duoc chap nhan)
+[ ] Het du lieu nhap (EOF) phai thoat duoc (hien lap vo han)
