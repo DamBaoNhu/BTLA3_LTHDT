@@ -1,21 +1,11 @@
 #include "CongViec.h"
-//Ham khoi tao
-CongViec::CongViec(string ma, string ten){
-    maCV = ma;
-    tenCV = ten;
-}
 
-//Ham huy ao
-CongViec::~CongViec(){
-}
+CongViec::CongViec(const string& ma, const string& ten)
+    : maCV(ma), tenCV(ten), cha(NULL) {}
 
-//Ham lay ma cong viec
-string CongViec::getMaCV() const{
-    return maCV;
-}
+CongViec::~CongViec() {}
 
-//Ham lay ten cong viec
-string CongViec::getTenCV() const{
-    return tenCV;
-}
-
+string CongViec::getMaCV() const { return maCV; }
+string CongViec::getTenCV() const { return tenCV; }
+NhomCongViec* CongViec::getCha() const { return cha; }
+void CongViec::setCha(NhomCongViec* p) { cha = p; }
